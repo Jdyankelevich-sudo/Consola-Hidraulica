@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consola de Ingeniería Hidráulica Táctica v12.0 - NFPA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'Chivo Mono', monospace; }
+        .glow-emerald { box-shadow: 0 0 25px rgba(16, 185, 129, 0.25); }
+        .glow-red { box-shadow: 0 0 25px rgba(239, 68, 68, 0.25); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between bg-slate-950 selection:bg-red-600">
+
+    <header class="border-b-2 border-slate-800 bg-slate-900/95 sticky top-0 z-50 backdrop-blur">
+        <div class="max-w-[1750px] mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="bg-red-600 p-2.5 rounded-xl text-white shadow-md shadow-red-900/40">
+                    <i data-lucide="shield" class="w-7 h-7 animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-extrabold tracking-widest text-red-500 uppercase font-mono">INGENIERÍA DE SQUADS & OPERACIONES DE COMBATE - NFPA</span>
+                    <h1 class="text-2xl font-black text-white tracking-tight">CONSOLA HIDRÁULICA GLOBAL MULTI-LÍNEA <span class="text-xs bg-slate-800 text-red-400 py-1 px-2.5 rounded-md font-mono ml-2 border border-slate-700">v12.0 BIFURCADOS</span></h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-[1750px] w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <section class="lg:col-span-4 bg-slate-900/50 border border-slate-800 rounded-2xl p-4 space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <h2 class="text-md font-extrabold text-red-400 flex items-center gap-2 pb-2 border-b-2 border-slate-800 uppercase tracking-wider font-mono">
+                    <i data-lucide="truck" class="w-5 h-5"></i> COLUMNA 1: MOTOBOMBA Y SUMINISTRO
+                </h2>
+
+                <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5 space-y-3">
+                    <label class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider font-mono block">1. Unidad de Bombeo Operativa</label>
+                    <select id="selectMotobomba" class="w-full bg-slate-900 border-2 border-slate-800 rounded-lg p-2 font-mono text-xs font-black text-white focus:outline-none focus:border-red-500">
+                        <option value="scania" selected>SCANIA Heavy Squad [1000 GPM - Tanque: 1450 G]</option>
+                        <option value="interford">INTER-FORD Medium [500 GPM - Tanque: 450 G]</option>
+                        <option value="mercedes">MERCEDES Tactical Attack [750 GPM - Tanque: 1450 G]</option>
+                    </select>
+                    <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+                        <div class="bg-slate-900 p-2 rounded border border-slate-800 text-center">
+                            <span class="text-slate-500 block">DESCARGA NFPA:</span>
+                            <span id="lblCapacidadGPM" class="text-xs font-black text-red-400">1000 GPM</span>
+                        </div>
+                        <div class="bg-slate-900 p-2 rounded border border-slate-800 text-center">
+                            <span class="text-slate-500 block">RESERVA AGUA:</span>
+                            <span id="lblReservaTanque" class="text-xs font-black text-blue-400">1450 G</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5 space-y-2.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-mono block">2. Dimensiones de la Estructura</span>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-medium mb-1 block">Ancho Área (m)</label>
+                            <input type="number" id="ancho" min="0" value="10" class="w-full bg-slate-900 border-2 border-slate-800 rounded-lg p-1.5 font-mono text-xs font-bold text-center text-white">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-slate-400 font-medium mb-1 block">Largo Área (m)</label>
+                            <input type="number" id="largo" min="0" value="12" class="w-full bg-slate-900 border-2 border-slate-800 rounded-lg p-1.5 font-mono text-xs font-bold text-center text-white">
+                        </div>
+                    </div>
+                    <div class="text-xs font-mono text-slate-300 bg-slate-900/80 p-2 rounded-lg border border-slate-800 flex justify-between items-center">
+                        <span>Caudal Requerido:</span>
+                        <span class="text-xs font-black text-blue-400" id="caudalTeorico">480 GPM</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5 space-y-3">
+                    <div class="flex justify-between items-center pb-1 border-b border-slate-800">
+                        <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider font-mono block">3. Alimentación</span>
+                        <label class="flex items-center space-x-1.5 bg-slate-900 px-2 py-0.5 rounded border border-slate-800 cursor-pointer text-[10px] font-mono font-bold">
+                            <input type="checkbox" id="checkTanquePropio" class="accent-blue-500">
+                            <span class="text-blue-400 uppercase">Tanque Propio</span>
+                        </label>
+                    </div>
+                    <div id="wrapperAutonomia" class="hidden p-2 rounded-lg bg-blue-950/40 border border-blue-900 text-xs font-mono flex justify-between items-center">
+                        <span class="text-slate-400">Autonomía:</span>
+                        <span id="lblTiempoAutonomia" class="font-black text-blue-400 text-xs">0.0 min</span>
+                    </div>
+                    <div id="containerTomas" class="grid grid-cols-1 gap-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lg:col-span-4 bg-slate-900/50 border border-slate-800 rounded-2xl p-4 space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <h2 class="text-md font-extrabold text-orange-400 flex items-center gap-2 pb-2 border-b-2 border-slate-800 uppercase tracking-wider font-mono">
+                    <i data-lucide="git-commit" class="w-5 h-5"></i> COLUMNA 2: CONFIGURACIÓN DE LÍNEA
+                </h2>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-1.5">
+                    <div id="tabsBombaHeader" class="grid grid-cols-4 gap-1.5">
+                        <button id="btnTabBomba_A" class="text-xs font-mono py-1.5 rounded-lg text-center font-bold" onclick="changeTab('A')">Línea A</button>
+                        <button id="btnTabBomba_B" class="text-xs font-mono py-1.5 rounded-lg text-center font-bold" onclick="changeTab('B')">Línea B</button>
+                        <button id="btnTabBomba_C" class="text-xs font-mono py-1.5 rounded-lg text-center font-bold" onclick="changeTab('C')">Línea C</button>
+                        <button id="btnTabBomba_D" class="text-xs font-mono py-1.5 rounded-lg text-center font-bold" onclick="changeTab('D')">Línea D</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3.5 space-y-4">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-800/60">
+                        <span class="text-xs font-black text-orange-400 font-mono uppercase" id="labelLineaBombaActual">Configurando Línea A</span>
+                        <label class="flex items-center space-x-1.5 bg-slate-900 px-2 py-0.5 rounded border border-slate-800 cursor-pointer text-[10px] font-mono">
+                            <input type="checkbox" id="linea_bifurcada" class="accent-orange-500">
+                            <span class="text-orange-400 font-bold uppercase">Bifurcada (Yee 1.5")</span>
+                        </label>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono block">1. Tramos de Línea Principal (Hacia Pitón o Yee)</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-slate-900/60 p-1 rounded border border-slate-800 text-center">
+                                <label class="text-[9px] text-slate-500 font-mono block mb-1">Tramos 2.5"</label>
+                                <input type="number" id="num_25" min="0" class="w-full bg-slate-950 border border-slate-800 rounded font-mono text-xs font-bold text-center py-0.5">
+                            </div>
+                            <div id="box_m15_general" class="bg-slate-900/60 p-1 rounded border border-slate-800 text-center transition-opacity">
+                                <label class="text-[9px] text-slate-400 font-mono block mb-1">Tramos 1.5"</label>
+                                <input type="number" id="num_15" min="0" class="w-full bg-slate-950 border border-slate-800 rounded font-mono text-xs font-bold text-center py-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                            </div>
+                            <div class="bg-slate-900/60 p-1 rounded border border-slate-800 text-center">
+                                <label class="text-[9px] text-slate-500 font-mono block mb-1">Tramos 1.0"</label>
+                                <input type="number" id="num_10" min="0" class="w-full bg-slate-950 border border-slate-800 rounded font-mono text-xs font-bold text-center py-0.5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panelPitonUnico" class="space-y-2.5 pt-2 border-t border-slate-800/60">
+                        <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider font-mono block">2. Configuración de Pitón Directo</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-[9px] text-slate-500 font-mono block mb-0.5">Tipo y Medida</label>
+                                <select id="selectPitonTipo" class="w-full bg-slate-900 border border-slate-800 rounded p-1 text-xs font-mono font-bold text-slate-200">
+                                    <option value="liso_25">Liso de 2.5"</option>
+                                    <option value="liso_15">Liso de 1.5"</option>
+                                    <option value="liso_10">Liso de 1.0"</option>
+                                    <option value="reg_25">Regulable de 2.5"</option>
+                                    <option value="reg_15" selected>Regulable de 1.5"</option>
+                                    <option value="reg_10">Regulable de 1.0"</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-slate-500 font-mono block mb-0.5">Presión Operación</label>
+                                <select id="piton_psi" class="w-full bg-slate-900 border border-slate-800 rounded p-1 text-xs font-mono font-bold text-white">
+                                    <option value="100">100 PSI</option>
+                                    <option value="75">75 PSI</option>
+                                    <option value="50">50 PSI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="wrapperGalonaje" class="bg-slate-900/60 p-2 rounded border border-slate-800 flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400">Caudal Pitón (GPM):</span>
+                            <select id="selectPitonGpm" class="bg-slate-950 border border-slate-700 rounded text-cyan-400 font-black"></select>
+                        </div>
+                    </div>
+
+                    <div id="panelBifurcadoDoble" class="hidden space-y-3 pt-2 border-t border-orange-900/50 bg-orange-950/10 p-2.5 rounded-xl border border-orange-900/20">
+                        <span class="text-[10px] font-black text-orange-400 uppercase font-mono tracking-wider block border-b border-orange-900/30 pb-1">🔀 CONTROL SUB-TENDIDOS YEE (1.5")</span>
+                        
+                        <div class="space-y-1.5 p-2 bg-slate-950/80 rounded-lg border border-slate-800">
+                            <span class="text-[9px] font-bold text-red-400 font-mono block uppercase">◀ Lado Izquierdo</span>
+                            <div class="grid grid-cols-3 gap-1.5 items-center text-[10px] font-mono">
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Tramos 1.5"</label>
+                                    <input type="number" id="bif_tramos_izq" min="0" class="w-full bg-slate-900 border border-slate-700 rounded text-center py-0.5 font-bold">
+                                </div>
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Presión PSI</label>
+                                    <select id="bif_psi_izq" class="w-full bg-slate-900 border border-slate-700 rounded py-0.5 text-[10px] font-bold">
+                                        <option value="100">100 PSI</option>
+                                        <option value="75">75 PSI</option>
+                                        <option value="50">50 PSI</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Flujo (GPM)</label>
+                                    <select id="bif_gpm_izq" class="w-full bg-slate-900 border border-slate-700 rounded py-0.5 text-[10px] font-bold text-cyan-400"></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 p-2 bg-slate-950/80 rounded-lg border border-slate-800">
+                            <span class="text-[9px] font-bold text-emerald-400 font-mono block uppercase">▶ Lado Derecho</span>
+                            <div class="grid grid-cols-3 gap-1.5 items-center text-[10px] font-mono">
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Tramos 1.5"</label>
+                                    <input type="number" id="bif_tramos_der" min="0" class="w-full bg-slate-900 border border-slate-700 rounded text-center py-0.5 font-bold">
+                                </div>
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Presión PSI</label>
+                                    <select id="bif_psi_der" class="w-full bg-slate-900 border border-slate-700 rounded py-0.5 text-[10px] font-bold">
+                                        <option value="100">100 PSI</option>
+                                        <option value="75">75 PSI</option>
+                                        <option value="50">50 PSI</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[8px] text-slate-500 block">Flujo (GPM)</label>
+                                    <select id="bif_gpm_der" class="w-full bg-slate-900 border border-slate-700 rounded py-0.5 text-[10px] font-bold text-cyan-400"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-yellow-500 uppercase tracking-wider font-mono block">3. Regulación de Salida del Camión</label>
+                        <select id="valvula_cierre" class="w-full bg-slate-900 border border-slate-800 rounded p-1 text-xs font-mono font-bold text-slate-200">
+                            <option value="1">Abierta Completamente</option>
+                            <option value="0.75">Cierre Parcial (3/4)</option>
+                            <option value="0.5">Cierre Parcial (1/2)</option>
+                            <option value="0.25">Cierre Parcial (1/4)</option>
+                            <option value="0">Cerrada</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800 space-y-1 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Presión Línea Abierta:</span>
+                            <span id="lblPsiAbierta" class="text-orange-400 font-black">0.00 PSI</span>
+                        </div>
+                        <div class="flex justify-between border-t border-slate-800/50 pt-1">
+                            <span class="text-slate-500">Presión Estática (Cerrada):</span>
+                            <span id="lblPsiCerrada" class="text-slate-500 font-bold">0.00 PSI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lg:col-span-4 flex flex-col space-y-4">
+            <div class="grid grid-cols-1 gap-2.5">
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 flex justify-between items-center">
+                    <span class="text-xs font-bold font-mono text-slate-400 uppercase">Caudal Global de Operación:</span>
+                    <div class="text-lg font-black font-mono text-cyan-400" id="resCaudalGlobal">0 GPM</div>
+                </div>
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 flex justify-between items-center">
+                    <span class="text-xs font-bold font-mono text-slate-400 uppercase">Columna Hidrostática (EP):</span>
+                    <div class="text-lg font-black font-mono text-purple-400" id="resElevacion">0.00 PSI</div>
+                </div>
+                <div class="bg-slate-900/90 border-2 border-emerald-500/80 bg-emerald-950/20 rounded-xl p-4 flex justify-between items-center relative overflow-hidden glow-emerald" id="boxTotal">
+                    <span class="text-xs font-black font-mono text-emerald-400 uppercase tracking-wide">PRESIÓN TOTAL EN BOMBA (PDP):</span>
+                    <div class="text-2xl font-black font-mono text-emerald-400" id="resTotal">0.00 PSI</div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                <div class="flex justify-between text-xs font-mono font-bold">
+                    <span class="text-purple-400 uppercase">Desnivel del Terreno (Pisos):</span>
+                    <span class="text-white text-xs font-black bg-purple-950 px-2 py-0.5 rounded border border-purple-800" id="lblNivelesFisicos">Piso 0</span>
+                </div>
+                <div class="flex items-center space-x-3 py-1">
+                    <span class="text-[9px] font-mono text-purple-500 font-bold">-8 S</span>
+                    <input type="range" id="sliderPisos" min="-8" max="18" value="0" class="flex-grow h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                    <span class="text-[9px] font-mono text-purple-400 font-bold">+18 P</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-3.5 space-y-2 flex-grow overflow-y-auto max-h-[250px]">
+                <span class="text-xs font-extrabold font-mono text-orange-400 tracking-wider uppercase block pb-1 border-b border-slate-800">📉 DESGLOSE DE PÉRDIDAS POR FRICCIÓN (FL)</span>
+                <div class="space-y-2 text-[11px] font-mono" id="panelBifurcados">
+                    </div>
+            </div>
+
+            <div class="bg-slate-900/40 border border-slate-800 rounded-xl p-2.5 text-xs font-mono">
+                <div id="panelEstadosResumen" class="space-y-1 text-[11px]"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-900 bg-slate-950 py-3 text-center text-xs font-mono text-slate-400 tracking-wide">
+        <div class="max-w-[1750px] mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div>&copy; 2026 Operaciones Hidráulicas Contra Incendios &bull; Modelado de Presión Avanzado.</div>
+            <div class="bg-slate-900 px-4 py-1.5 border border-slate-800 rounded-full text-slate-200 text-xs shadow-inner">
+                Aplicación creada por: <span class="text-orange-400 font-black uppercase font-mono tracking-wider">José Yancos #2047</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let activeTab = 'A';
+
+        // Estructura de datos mejorada para alojar los dos ramales independientes (Lado Izq / Lado Der)
+        let lineasState = {
+            A: { m25: 2, m15: 1, m10: 0, pitonTipo: 'reg_15', psi: 100, gpm: 125, valvula: 1, bifurcada: false, tIzq: 1, psiIzq: 100, gpmIzq: 95, tDer: 1, psiDer: 100, gpmDer: 95 },
+            B: { m25: 0, m15: 2, m10: 0, pitonTipo: 'reg_15', psi: 100, gpm: 125, valvula: 1, bifurcada: false, tIzq: 1, psiIzq: 100, gpmIzq: 95, tDer: 1, psiDer: 100, gpmDer: 95 },
+            C: { m25: 0, m15: 0, m10: 2, pitonTipo: 'reg_10', psi: 100, gpm: 24,  valvula: 1, bifurcada: false, tIzq: 1, psiIzq: 100, gpmIzq: 24, tDer: 1, psiDer: 100, gpmDer: 24 },
+            D: { m25: 0, m15: 0, m10: 0, pitonTipo: 'reg_15', psi: 100, gpm: 125, valvula: 1, bifurcada: false, tIzq: 1, psiIzq: 100, gpmIzq: 95, tDer: 1, psiDer: 100, gpmDer: 95 }
+        };
+
+        let tomasState = [true, true, true];
+        const ticksGpm15 = [30, 60, 90, 125, 150, 200];
+        const ticksGpm10 = [5, 10, 24, 40];
+
+        function changeTab(tab) {
+            guardarCamposEnMemoria(activeTab);
+            activeTab = tab;
+            cargarCamposDesdeMemoria(activeTab);
+            calcularModuloGlobal();
+        }
+
+        function guardarCamposEnMemoria(tab) {
+            lineasState[tab].m25 = parseInt(document.getElementById('num_25').value) || 0;
+            lineasState[tab].m15 = parseInt(document.getElementById('num_15').value) || 0;
+            lineasState[tab].m10 = parseInt(document.getElementById('num_10').value) || 0;
+            lineasState[tab].pitonTipo = document.getElementById('selectPitonTipo').value;
+            lineasState[tab].psi = parseInt(document.getElementById('piton_psi').value) || 100;
+            lineasState[tab].valvula = parseFloat(document.getElementById('valvula_cierre').value);
+            lineasState[tab].bifurcada = document.getElementById('linea_bifurcada').checked;
+            
+            const gSel = document.getElementById('selectPitonGpm');
+            if (gSel && gSel.options.length > 0) lineasState[tab].gpm = parseInt(gSel.value) || 0;
+
+            // Datos de ramales bifurcados
+            lineasState[tab].tIzq = parseInt(document.getElementById('bif_tramos_izq').value) || 0;
+            lineasState[tab].psiIzq = parseInt(document.getElementById('bif_psi_izq').value) || 100;
+            const gIzq = document.getElementById('bif_gpm_izq');
+            if (gIzq && gIzq.options.length > 0) lineasState[tab].gpmIzq = parseInt(gIzq.value) || 0;
+
+            lineasState[tab].tDer = parseInt(document.getElementById('bif_tramos_der').value) || 0;
+            lineasState[tab].psiDer = parseInt(document.getElementById('bif_psi_der').value) || 100;
+            const gDer = document.getElementById('bif_gpm_der');
+            if (gDer && gDer.options.length > 0) lineasState[tab].gpmDer = parseInt(gDer.value) || 0;
+        }
+
+        function injectGpmTicks(selectId, list, activeVal) {
+            const el = document.getElementById(selectId);
+            el.innerHTML = "";
+            list.forEach(v => {
+                const opt = new Option(`${v} GPM`, v);
+                if (v === activeVal) opt.selected = true;
+                el.add(opt);
+            });
+        }
+
+        function cargarCamposDesdeMemoria(tab) {
+            const data = lineasState[tab];
+            document.getElementById('num_25').value = data.m25;
+            document.getElementById('num_15').value = data.m15;
+            document.getElementById('num_10').value = data.m10;
+            document.getElementById('selectPitonTipo').value = data.pitonTipo;
+            document.getElementById('piton_psi').value = data.psi;
+            document.getElementById('valvula_cierre').value = data.valvula;
+            document.getElementById('linea_bifurcada').checked = data.bifurcada;
+
+            // Llenar selectores del bloque bifurcado
+            injectGpmTicks('bif_gpm_izq', ticksGpm15, data.gpmIzq);
+            injectGpmTicks('bif_gpm_der', ticksGpm15, data.gpmDer);
+            document.getElementById('bif_tramos_izq').value = data.tIzq;
+            document.getElementById('bif_psi_izq').value = data.psiIzq;
+            document.getElementById('bif_tramos_der').value = data.tDer;
+            document.getElementById('bif_psi_der').value = data.psiDer;
+
+            // Bloquear / Desbloquear manguera de 1.5" general
+            const input15 = document.getElementById('num_15');
+            if (data.bifurcada) {
+                input15.disabled = true;
+                input15.value = 0;
+                document.getElementById('panelPitonUnico').classList.add('hidden');
+                document.getElementById('panelBifurcadoDoble').classList.remove('hidden');
+            } else {
+                input15.disabled = false;
+                document.getElementById('panelPitonUnico').classList.remove('hidden');
+                document.getElementById('panelBifurcadoDoble').classList.add('hidden');
+            }
+
+            // Actualizar selectores principales
+            const selectGpm = document.getElementById('selectPitonGpm');
+            selectGpm.innerHTML = "";
+            if (data.pitonTipo === 'reg_15') {
+                injectGpmTicks('selectPitonGpm', ticksGpm15, data.gpm);
+            } else if (data.pitonTipo === 'reg_10') {
+                injectGpmTicks('selectPitonGpm', ticksGpm10, data.gpm);
+            } else if (data.pitonTipo === 'reg_25') {
+                let gpmAuto = data.psi === 100 ? 250 : (data.psi === 75 ? 210 : 175);
+                selectGpm.add(new Option(`Auto: ${gpmAuto} GPM`, gpmAuto));
+                data.gpm = gpmAuto;
+            } else {
+                let gpmLiso = data.pitonTipo === 'liso_25' ? 250 : (data.pitonTipo === 'liso_15' ? 100 : 50);
+                selectGpm.add(new Option(`Fijo: ${gpmLiso} GPM`, gpmLiso));
+                data.gpm = gpmLiso;
+            }
+
+            document.getElementById('labelLineaBombaActual').textContent = `Configurando Línea ${tab}`;
+        }
+
+        function renderTomasDeSuccion(unidad, usandoTanque) {
+            const container = document.getElementById('containerTomas');
+            container.innerHTML = "";
+            let numTomas = unidad === 'scania' ? 3 : 2;
+            let diametro = unidad === 'mercedes' ? 5 : 4;
+
+            for (let i = 0; i < numTomas; i++) {
+                const active = tomasState[i] && !usandoTanque;
+                const div = document.createElement('div');
+                div.className = `flex justify-between items-center p-1 border text-[11px] font-mono rounded ${active ? 'bg-emerald-950/20 border-emerald-800 text-emerald-400' : 'bg-slate-900/40 border-slate-800 text-slate-500'}`;
+                div.innerHTML = `
+                    <div class="flex items-center space-x-2"><span>Toma #${i+1} Ext [${diametro}"]</span></div>
+                    <button onclick="toggleToma(${i})" ${usandoTanque ? 'disabled' : ''} class="px-2 bg-slate-800 rounded font-bold">${active ? 'ON' : 'OFF'}</button>
+                `;
+                container.appendChild(div);
+            }
+        }
+
+        function toggleToma(index) {
+            tomasState[index] = !tomasState[index];
+            calcularModuloGlobal();
+        }
+
+        function calcularModuloGlobal() {
+            guardarCamposEnMemoria(activeTab);
+
+            const unidad = document.getElementById('selectMotobomba').value;
+            let maxGPM = unidad === 'scania' ? 1000 : (unidad === 'mercedes' ? 750 : 500);
+            let capacidadTanque = unidad === 'interford' ? 450 : 1450;
+
+            document.getElementById('lblCapacidadGPM').textContent = `${maxGPM} GPM`;
+            document.getElementById('lblReservaTanque').textContent = `${capacidadTanque} G`;
+
+            const letras = ['A', 'B', 'C', 'D'];
+            letras.forEach(l => {
+                const btn = document.getElementById(`btnTabBomba_${l}`);
+                if (unidad === 'interford' && (l === 'C' || l === 'D')) {
+                    btn.classList.add('hidden');
+                    lineasState[l].valvula = 0;
+                } else btn.classList.remove('hidden');
+            });
+
+            if (unidad === 'interford' && (activeTab === 'C' || activeTab === 'D')) {
+                activeTab = 'A'; cargarCamposDesdeMemoria(activeTab);
+            }
+
+            const usandoTanque = document.getElementById('checkTanquePropio').checked;
+            document.getElementById('wrapperAutonomia').className = usandoTanque ? "p-2 rounded-lg bg-blue-950/40 border border-blue-900 text-xs font-mono flex justify-between items-center" : "hidden";
+            renderTomasDeSuccion(unidad, usandoTanque);
+
+            const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+            const largo = parseFloat(document.getElementById('largo').value) || 0;
+            document.getElementById('caudalTeorico').textContent = `${(ancho * largo * 4).toFixed(0)} GPM`;
+
+            const pisos = parseInt(document.getElementById('sliderPisos').value) || 0;
+            const metrosTotales = pisos * 2.5;
+            document.getElementById('lblNivelesFisicos').textContent = `${pisos >= 0 ? 'Piso +' : 'Sótano '}${pisos} (${metrosTotales.toFixed(1)} m)`;
+            const EP_total = (metrosTotales * 3.28084) * 0.433;
+            document.getElementById('resElevacion').textContent = `${EP_total.toFixed(2)} PSI`;
+
+            let caudalGlobalSistemas = 0;
+            let maxPDPRequerida = 0;
+            let htmlAnalisisFriccion = "";
+            let htmlResumenLineas = "";
+
+            letras.forEach(l => {
+                const data = lineasState[l];
+                if (data.valvula === 0 || (unidad === 'interford' && (l === 'C' || l === 'D'))) {
+                    htmlResumenLineas += `<div class="text-slate-500">Línea ${l}: Cerrada</div>`;
+                    return;
+                }
+
+                let perdidaValvula = data.valvula === 1 ? 0 : (data.valvula === 0.75 ? 15 : (data.valvula === 0.5 ? 30 : 50));
+
+                if (!data.bifurcada) {
+                    // CÁLCULO LÍNEA TRADICIONAL ÚNICA
+                    caudalGlobalSistemas += data.gpm;
+                    let factorF = Math.pow(data.gpm / 100, 2);
+                    let fl25 = 2.0 * factorF * (data.m25 * 0.5);
+                    let fl15 = 24.0 * factorF * (data.m15 * 0.5);
+                    let fl10 = 150.0 * factorF * (data.m10 * 0.5);
+                    let flTotalMangueras = fl25 + fl15 + fl10;
+
+                    let pdpLinea = data.psi + flTotalMangueras + perdidaValvula + EP_total;
+                    if (pdpLinea > maxPDPRequerida) maxPDPRequerida = pdpLinea;
+
+                    htmlAnalisisFriccion += `
+                        <div class="p-2 bg-slate-900/80 border border-slate-800 rounded-lg space-y-0.5">
+                            <div class="text-cyan-400 font-bold flex justify-between"><span>Línea Única ${l}</span><span>${data.gpm} GPM</span></div>
+                            <div class="text-[10px] text-slate-400">Fricción Tramos: +${flTotalMangueras.toFixed(1)} PSI</div>
+                            <div class="text-[10px] text-slate-400">Presión en Pitón: ${data.psi} PSI</div>
+                        </div>`;
+                    
+                    if (activeTab === l) {
+                        document.getElementById('lblPsiAbierta').textContent = `${pdpLinea.toFixed(2)} PSI`;
+                        document.getElementById('lblPsiCerrada').textContent = `${(data.psi + EP_total).toFixed(2)} PSI`;
+                    }
+                } else {
+                    // CÁLCULO AVANZADO TENDIDO BIFURCADO EN YEE (1.5")
+                    let caudalYeeTotal = data.gpmIzq + data.gpmDer;
+                    caudalGlobalSistemas += caudalYeeTotal;
+
+                    // Pérdida en línea principal (desde la bomba hasta la Yee)
+                    let factorF_principal = Math.pow(caudalYeeTotal / 100, 2);
+                    let flPrincipal = (2.0 * factorF_principal * (data.m25 * 0.5)) + (150.0 * factorF_principal * (data.m10 * 0.5));
+
+                    // Pérdidas por fricción individuales en cada ramal post-Yee (1.5")
+                    let flIzq = 24.0 * Math.pow(data.gpmIzq / 100, 2) * (data.tIzq * 0.5);
+                    let flDer = 24.0 * Math.pow(data.gpmDer / 100, 2) * (data.tDer * 0.5);
+
+                    // Requerimiento de presión en la bomba para abastecer cada lado de forma balanceada
+                    let reqIzq = data.psiIzq + flIzq + flPrincipal + perdidaValvula + EP_total;
+                    let reqDer = data.psiDer + flDer + flPrincipal + perdidaValvula + EP_total;
+                    
+                    let pdpBifurcadoMax = Math.max(reqIzq, reqDer);
+                    if (pdpBifurcadoMax > maxPDPRequerida) maxPDPRequerida = pdpBifurcadoMax;
+
+                    htmlAnalisisFriccion += `
+                        <div class="p-2 bg-orange-950/15 border border-orange-900/40 rounded-lg space-y-1">
+                            <div class="text-orange-400 font-bold flex justify-between"><span>Línea Yee ${l}</span><span>${caudalYeeTotal} GPM</span></div>
+                            <div class="text-[10px] text-slate-400 bg-slate-950 p-1 rounded border border-slate-900">
+                                <div>Tramo Camión-Yee: +${flPrincipal.toFixed(1)} PSI</div>
+                                <div class="text-red-400">Ramal Izq (x${data.tIzq}): +${flIzq.toFixed(1)} PSI &bull; Ziel: ${data.psiIzq} PSI</div>
+                                <div class="text-emerald-400">Ramal Der (x${data.tDer}): +${flDer.toFixed(1)} PSI &bull; Ziel: ${data.psiDer} PSI</div>
+                            </div>
+                        </div>`;
+
+                    if (activeTab === l) {
+                        document.getElementById('lblPsiAbierta').textContent = `${pdpBifurcadoMax.toFixed(2)} PSI`;
+                        document.getElementById('lblPsiCerrada').textContent = `${(Math.max(data.psiIzq, data.psiDer) + EP_total).toFixed(2)} PSI`;
+                    }
+                }
+
+                htmlResumenLineas += `<div class="flex justify-between"><span>Línea ${l}:</span><span class="font-bold">${maxPDPRequerida.toFixed(1)} PSI</span></div>`;
+            });
+
+            document.getElementById('panelBifurcados').innerHTML = htmlAnalisisFriccion || `<div class="text-slate-500 italic text-center py-4">No hay líneas activas.</div>`;
+            document.getElementById('panelEstadosResumen').innerHTML = htmlResumenLineas;
+            document.getElementById('resCaudalGlobal').textContent = `${caudalGlobalSistemas} GPM`;
+
+            const boxTotal = document.getElementById('boxTotal');
+            boxTotal.className = (caudalGlobalSistemas > maxGPM) ? "p-4 border-2 border-red-500 bg-red-950/20 rounded-xl flex justify-between items-center relative overflow-hidden glow-red" : "p-4 border-2 border-emerald-500/80 bg-emerald-950/20 rounded-xl flex justify-between items-center relative overflow-hidden glow-emerald";
+            document.getElementById('resTotal').textContent = `${maxPDPRequerida.toFixed(2)} PSI`;
+
+            if (usandoTanque && caudalGlobalSistemas > 0) {
+                document.getElementById('lblTiempoAutonomia').textContent = `${(capacidadTanque / caudalGlobalSistemas).toFixed(1)} min`;
+            } else document.getElementById('lblTiempoAutonomia').textContent = `0.0 min`;
+        }
+
+        // Listeners interactivos
+        document.getElementById('selectMotobomba').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('ancho').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('largo').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('checkTanquePropio').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('sliderPisos').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('num_25').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('num_15').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('num_10').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('piton_psi').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('valvula_cierre').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('selectPitonGpm').addEventListener('change', calcularModuloGlobal);
+
+        document.getElementById('linea_bifurcada').addEventListener('change', (e) => {
+            lineasState[activeTab].bifurcada = e.target.checked;
+            cargarCamposDesdeMemoria(activeTab);
+            calcularModuloGlobal();
+        });
+
+        document.getElementById('selectPitonTipo').addEventListener('change', (e) => {
+            lineasState[activeTab].pitonTipo = e.target.value;
+            cargarCamposDesdeMemoria(activeTab);
+            calcularModuloGlobal();
+        });
+
+        // Eventos del bloque de bifurcados
+        document.getElementById('bif_tramos_izq').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('bif_psi_izq').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('bif_gpm_izq').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('bif_tramos_der').addEventListener('input', calcularModuloGlobal);
+        document.getElementById('bif_psi_der').addEventListener('change', calcularModuloGlobal);
+        document.getElementById('bif_gpm_der').addEventListener('change', calcularModuloGlobal);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarCamposDesdeMemoria('A');
+            calcularModuloGlobal();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
